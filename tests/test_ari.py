@@ -63,7 +63,7 @@ class AriEndToEndTests(unittest.TestCase):
                         "level": "INFO",
                         "message": "SET RATE propertyUuid=33333333-4444-4555-8666-777777777777 roomRateKey=RRK-DBL-BAR date=2026-02-14 value=129.00",
                         "originSystem": "platform",
-                        "client": "webcm",
+                        "client": "cm-web",
                         "flowToken": "3c3c3c3c-1111-4222-8333-944455550003",
                         "roomRateKey": "RRK-DBL-BAR",
                     },
