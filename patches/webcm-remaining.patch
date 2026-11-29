@@ -1,0 +1,26 @@
+diff --git a/run_mock_test_py.sh b/run_mock_test_py.sh
+index ddea0b7..b1ec739 100644
+--- a/run_mock_test_py.sh
++++ b/run_mock_test_py.sh
+@@ -147,7 +147,7 @@ cat > "$FIX" <<'FIXEOF'
+ {"_sys":"pms-hub","_comp":"pms-booking-events","@timestamp":"2026-01-10T15:20:03.900Z","level":"ERROR","msg":"reservation conversion failed","hubBookingUuid":"7d7d7d7d-aaaa-4bbb-8ccc-dddddddddddd","status":"Error","faultCode":"ERR_CONVERSION_UNMAPPED_ROOM_RATE","flowToken":"5e5e5e5e-2222-4333-8444-955566667777"}
+ {"_sys":"cm-ota2","_comp":"notify-gateway","@timestamp":"2026-01-10T12:03:11.700Z","level":"INFO","msg":"OTA notification payload","echoToken":"ECHO-7f3a9c21","payload":"<OTA_HotelResNotifRQ EchoToken=\"ECHO-7f3a9c21\"><RoomType RoomTypeCode=\"DBL\"/><RatePlan RatePlanCode=\"BAR\"/><Total AmountBeforeTax=\"200.00\" AmountAfterTax=\"220.00\" CurrencyCode=\"EUR\"><Taxes><Tax Amount=\"20.00\" Code=\"VAT\" Type=\"Inclusive\"/></Taxes></Total><TimeSpan Start=\"2026-02-14\" End=\"2026-02-16\"/><GivenName>Alex</GivenName></OTA_HotelResNotifRQ>"}
+ {"_sys":"pms-hub","_comp":"booking-api","@timestamp":"2026-01-10T12:03:13.300Z","level":"INFO","msg":"PMS document sent","hubBookingUuid":"9c8b7a65-4321-4fed-8cba-0123456789ab","payload":"<Reservation><valueNum>220.00</valueNum><Total CurrencyCode=\"EUR\"/><RoomType RoomTypeCode=\"DBL\"/><RatePlan RatePlanCode=\"BAR\"/><TimeSpan Start=\"2026-02-14\" End=\"2026-02-16\"/><GivenName>Alex</GivenName></Reservation>"}
+-{"_sys":"cm","_comp":"avail-api-ra","@timestamp":"2026-01-12T09:14:05.000Z","level":"INFO","message":"SET RATE propertyUuid=33333333-4444-4555-8666-777777777777 roomRateKey=RRK-DBL-BAR date=2026-02-14 value=129.00","originSystem":"platform","client":"webcm","flowToken":"3c3c3c3c-1111-4222-8333-944455550003","roomRateKey":"RRK-DBL-BAR"}
++{"_sys":"cm","_comp":"avail-api-ra","@timestamp":"2026-01-12T09:14:05.000Z","level":"INFO","message":"SET RATE propertyUuid=33333333-4444-4555-8666-777777777777 roomRateKey=RRK-DBL-BAR date=2026-02-14 value=129.00","originSystem":"platform","client":"cm-web","flowToken":"3c3c3c3c-1111-4222-8333-944455550003","roomRateKey":"RRK-DBL-BAR"}
+ {"_sys":"portal-property","_comp":"gui-gateway","@timestamp":"2026-01-12T09:14:04.500Z","level":"INFO","msg":"graphql server operation was successful","flowToken":"3c3c3c3c-1111-4222-8333-944455550003","email":"jane.doe@demo-hotel.test","ipAddress":"198.51.100.10"}
+ {"_sys":"cm-ota2","_comp":"avail-gateway","@timestamp":"2026-01-12T09:15:20.000Z","level":"INFO","msg":"ARI push rate update listing LA-778899 date 2026-02-14 value 129.00","listingAcctId":"LA-778899","response":"Success","statusCode":200}
+ {"_sys":"cm","_comp":"avail-api-rb","@timestamp":"2026-01-12T17:40:00.000Z","level":"INFO","message":"SET AVAIL propertyUuid=44444444-5555-4666-8777-888888888888 date=2026-02-20 avail=3","originSystem":"CLOUDPMS","flowToken":"4d4d4d4d-1111-4222-8333-944455550004"}
+diff --git a/src/pms_trace/tasks/_ari_scan.py b/src/pms_trace/tasks/_ari_scan.py
+index ce8f4b0..81e4f33 100644
+--- a/src/pms_trace/tasks/_ari_scan.py
++++ b/src/pms_trace/tasks/_ari_scan.py
+@@ -14,7 +14,7 @@ from ..kb import query_kb
+ EVIDENCE_COLUMNS = (
+     "ts", "kind", "originSystem", "client", "flowToken", "roomRateKey", "values", "dates", "app",
+ )
+-MANUAL = re.compile(r"platform|webcm|extranet", re.I)
++MANUAL = re.compile(r"platform|cm-web|extranet", re.I)
+ PMS = re.compile(r"pms|cloud", re.I)
+ _TS = re.compile(r"(20\d\d-\d\d-\d\d)[T ](\d\d:\d\d:\d\d)")
+ _SET = re.compile(r'SET\s+(?:RATE|AVAIL|RESTRICTION|STOP|INVENTORY)|"message"\s*:\s*"SET', re.I)
