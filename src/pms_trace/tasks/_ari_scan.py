@@ -14,7 +14,7 @@ from ..kb import query_kb
 EVIDENCE_COLUMNS = (
     "ts", "kind", "originSystem", "client", "flowToken", "roomRateKey", "values", "dates", "app",
 )
-MANUAL = re.compile(r"platform|webcm|extranet", re.I)
+MANUAL = re.compile(r"platform|cm-web|extranet", re.I)
 PMS = re.compile(r"pms|cloud", re.I)
 _TS = re.compile(r"(20\d\d-\d\d-\d\d)[T ](\d\d:\d\d:\d\d)")
 _SET = re.compile(r'SET\s+(?:RATE|AVAIL|RESTRICTION|STOP|INVENTORY)|"message"\s*:\s*"SET', re.I)
