@@ -7,7 +7,7 @@ name = "pms-trace"
 dynamic = ["version"]
 description = "Solver-driven PMS<->channel reservation investigator"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 requires-python = ">=3.9"
 dependencies = []
 authors = [{name = "Rodrigo Ramos"}]
@@ -17,7 +17,6 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
@@ -44,14 +43,18 @@ all = ["pms-trace[opensearch]"]
 pms-trace = "pms_trace.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/example/pms-trace"
-Documentation = "https://github.com/example/pms-trace#readme"
+Homepage = "https://github.com/rodrigoramossanluis-source/pms-trace-0.10.0"
+Documentation = "https://github.com/rodrigoramossanluis-source/pms-trace-0.10.0#readme"
+Repository = "https://github.com/rodrigoramossanluis-source/pms-trace-0.10.0"
 
 [tool.setuptools.dynamic]
 version = {attr = "pms_trace.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pms_trace = ["py.typed"]
 
 [tool.setuptools.data-files]
 "share/pms_trace/backends" = ["backends/s3grep.py", "backends/s3search.py"]
